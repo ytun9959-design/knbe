@@ -266,8 +266,6 @@ def auto_detect_portal():
             if "ruijienetworks" in res.url: return res.url
         except Exception: pass
     return None
-
-
 class ProxyManager:
     def __init__(self):
         self.proxies = []
@@ -474,7 +472,8 @@ class VoucherScanner:
                                 sign = q.get('sign', [None])[0]
                                 ts = q.get('timestamp', [None])[0]
                     except Exception: 
-                                  
+                        pass
+                
                 if sid:
                     await self.sid_pool.put((sid, sign, ts, mac, ip))
             except Exception:
