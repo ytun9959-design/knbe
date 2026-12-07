@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ruijie Voucher Scanner v17.0 - KENOBE EDITION (Debug Mode)
+Ruijie Voucher Scanner v17.0 - Kenobe EDITION (Debug Mode)
 """
 
 import os
@@ -58,15 +58,6 @@ def fmt_elapsed(seconds):
     seconds = int(seconds)
     h, m, s = seconds // 3600, (seconds % 3600) // 60, seconds % 60
     return f"{h:02d}:{m:02d}:{s:02d}"
-
-def get_local_ip():
-    try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.connect(("8.8.8.8", 80))
-        ip = s.getsockname()[0]
-        s.close()
-        return ip
-    except Exception: return "192.168.20.32"
 class VoucherScanner:
     def __init__(self, length=6):
         self.length = length
@@ -76,7 +67,7 @@ class VoucherScanner:
         self._live = None
         self.total_requests = 0
         self.start_time = time.time()
-        self.logs = [] # Debug အတွက် Log တွေ သိမ်းမယ်
+        self.logs = [] 
 
         self._state = {
             'checked': 0, 'speed': 0, 'found': [], 'status': 'Init...', 
@@ -105,7 +96,7 @@ class VoucherScanner:
         layout.split_column(Layout(name="header", size=6), Layout(name="live", size=3), Layout(name="logs", ratio=1), Layout(name="hits", ratio=1))
         
         logo = Text()
-        logo.append(" ⚡ K E N O B E (DEBUG MODE) ⚡ \n", style="bold yellow on red")
+        logo.append(" ⚡ SHWE MYANMAR EDITION ⚡ \n", style="bold yellow on red")
         logo.append(f"RUIJIE SCANNER v17.0 - {self.length} DIGITS\n", style="bold cyan")
         sub = Text(f"SID Pool: {s['sid_pool']} | Status: {s['status']}", style="bold green", justify="center")
         layout["header"].update(Panel(Align.center(Text.assemble(logo, sub)), border_style="magenta", box=DOUBLE))
@@ -120,7 +111,6 @@ class VoucherScanner:
         )
         layout["live"].update(live_grid)
 
-        # ဒီနေရာမှာ Debug Log တွေ ပြမယ်
         log_text = Text()
         for log in self.logs[-10:]:
             log_text.append(f"{log}\n", style="dim white")
@@ -238,19 +228,16 @@ class VoucherScanner:
                         
                         if r.status == 200:
                             text = await r.text()
-                            
-                            # ဆာဗာက ပြန်ပေးတဲ့ စာသားကို သိမ်းထားမယ်
                             clean_text = text.strip().replace('\n', ' ')[:50]
                             self.logs.append(f"{voucher} => {clean_text}")
                             
                             low = text.lower()
-                            # Success ဖြစ်နိုင်တဲ့ ပုံစံအားလုံးကို စစ်မယ်
                             if '"success":true' in low or '"authresult":"1"' in low or '"respcode":0' in low or '"code":0' in low:
                                 self._record_hit(voucher)
                 except Exception as e:
                     self.logs.append(f"[red]{voucher} => Error: {str(e)[:20]}[/red]")
 
-                await asyncio.sleep(1.5) # တစ်ခုနဲ့တစ်ခု ကြား ၁.၅ စက္ကန့် စောင့်မယ်
+                await asyncio.sleep(1.5) 
             except Exception:
                 await asyncio.sleep(2)
 
@@ -259,23 +246,33 @@ class VoucherScanner:
         self._display_active = True
         self._live = Live(self.make_layout(), console=console, screen=True, refresh_per_second=10)
         
-        async with aiohttp.ClientSession() as session:
-            with self._live:
-                tasks = []
-                for _ in range(CONCURRENCY):
-                    tasks.append(asyncio.create_task(self.worker(session)))
-                for _ in range(2):
-                    tasks.append(asyncio.create_task(self.sid_fetcher(session)))
-                tasks.append(asyncio.create_task(self._ui_loop()))
+        while True:
+            try:
+                # ကွန်ရက် အဆင်သင့်ဖြစ်မဖြစ် စစ်မယ်
+                self._state['status'] = "Connecting..."
+                self._render()
                 
-                try:
-                    await asyncio.gather(*tasks)
-                except Exception: pass
+                async with aiohttp.ClientSession() as session:
+                    with self._live:
+                        tasks = []
+                        for _ in range(CONCURRENCY):
+                            tasks.append(asyncio.create_task(self.worker(session)))
+                        for _ in range(2):
+                            tasks.append(asyncio.create_task(self.sid_fetcher(session)))
+                        tasks.append(asyncio.create_task(self._ui_loop()))
+                        
+                        await asyncio.gather(*tasks)
+            except Exception as e:
+                # ကွန်ရက် ပြတ်သွားရင် ဒီကို ရောက်လာမယ်
+                self.logs.append(f"[bold red]CONNECTION LOST! Restarting...[/bold red]")
+                self._render()
+                await asyncio.sleep(3) # ၃ စက္ကန့်စောင့်ပြီး ပြန်စမယ်
+                continue
 
 def main():
     if not check_license(): return
     clear_screen()
-    console.print(Panel(Text("⚡ KENOBE SCANNER (DEBUG) ⚡", style="bold yellow", justify="center"), border_style="magenta", box=HEAVY))
+    console.print(Panel(Text("⚡ SHWE MYANMAR SCANNER ⚡", style="bold yellow", justify="center"), border_style="magenta", box=HEAVY))
     
     console.print("\n[bold cyan]Select Code Length:[/bold cyan]")
     console.print("[green]1.[/green] 6 Digits")
@@ -304,3 +301,12 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+def get_local_ip():
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+        return ip
+    except Exception: return "192.168.20.32"
