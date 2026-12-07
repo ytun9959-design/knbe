@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ruijie Voucher Scanner v17.0 - Kenobe EDITION (Auto-Login)
+Ruijie Voucher Scanner v17.0 - KENOBE EDITION (Auto-Login)
 """
 
 import os
@@ -36,7 +36,7 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # 🔐 AUTO-LOGIN LICENSE SYSTEM
 # ==========================================
 SECRET_KEY = b"RuijieScanner_Secret_2024!@#"  
-LICENSE_FILE = ".shwe_license"
+LICENSE_FILE = ".kenobe_license"
 
 def check_license():
     if os.path.exists(LICENSE_FILE):
@@ -54,7 +54,7 @@ def check_license():
                     return True
         except Exception: pass
 
-    console.print(Panel(Text("🔒 SHWE MYANMAR ACTIVATION", style="bold red", justify="center"), border_style="red", box=HEAVY))
+    console.print(Panel(Text("🔒 KENOBE ACTIVATION", style="bold red", justify="center"), border_style="red", box=HEAVY))
     user_key = input("[yellow]>> Enter your Key: [/yellow]").strip()
 
     try:
@@ -138,7 +138,7 @@ class VoucherScanner:
         layout.split_column(Layout(name="header", size=6), Layout(name="live", size=3), Layout(name="logs", ratio=1), Layout(name="hits", ratio=1))
         
         logo = Text()
-        logo.append(" ⚡ SHWE MYANMAR EDITION ⚡ \n", style="bold yellow on red")
+        logo.append(" ⚡ K E N O B E ⚡ \n", style="bold yellow on red")
         logo.append(f"RUIJIE SCANNER v17.0 - {self.length} DIGITS\n", style="bold cyan")
         sub = Text(f"SID Pool: {s['sid_pool']} | Status: {s['status']}", style="bold green", justify="center")
         layout["header"].update(Panel(Align.center(Text.assemble(logo, sub)), border_style="magenta", box=DOUBLE))
@@ -312,7 +312,7 @@ class VoucherScanner:
 def main():
     if not check_license(): return
     clear_screen()
-    console.print(Panel(Text("⚡ SHWE MYANMAR SCANNER ⚡", style="bold yellow", justify="center"), border_style="magenta", box=HEAVY))
+    console.print(Panel(Text("⚡ KENOBE SCANNER ⚡", style="bold yellow", justify="center"), border_style="magenta", box=HEAVY))
     
     console.print("\n[bold cyan]Select Code Length:[/bold cyan]")
     console.print("[green]1.[/green] 6 Digits")
